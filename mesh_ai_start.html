@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="theme-color" content="#10131b">
+<title>MESH AI</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:#10131b;color:#f4f6fb;font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
+body{padding-bottom:82px}
+.top{padding:24px 18px 18px;background:linear-gradient(145deg,#20283b,#141925 72%);border-bottom:1px solid #293247}
+.brand{font-size:12px;letter-spacing:2px;color:#9eadd0;font-weight:700}
+h1{font-size:28px;margin:8px 0 4px;letter-spacing:-.7px}
+.sub{font-size:13px;color:#aab4c8}
+.wrap{padding:16px;max-width:680px;margin:0 auto}
+.section-title{font-size:18px;margin:8px 0 12px}
+.card{background:#1a2030;border:1px solid #2a344b;border-radius:16px;padding:16px;margin-bottom:12px;box-shadow:0 6px 20px rgba(0,0,0,.12)}
+.hero{background:linear-gradient(135deg,#283b62,#20283d);border:1px solid #3b527c}
+.hero .big{font-size:27px;font-weight:750;margin:5px 0}
+.muted{color:#aab4c8;font-size:13px;line-height:1.45}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.pill{display:inline-block;border-radius:30px;background:#293754;color:#c9d8ff;padding:6px 10px;font-size:11px}
+.statgrid{display:flex;gap:10px}
+.stat{flex:1;background:#20283a;border-radius:13px;padding:13px}
+.stat strong{display:block;font-size:21px;margin-bottom:3px}
+.stat span{font-size:11px;color:#aab4c8}
+button{font:inherit}
+.nav{position:fixed;bottom:0;left:0;right:0;background:rgba(18,22,32,.98);border-top:1px solid #30394c;display:flex;justify-content:space-around;padding:9px 4px calc(9px + env(safe-area-inset-bottom));z-index:5}
+.nav button{border:0;background:none;color:#8995ad;font-size:10px;padding:5px 2px;min-width:55px}
+.nav button b{display:block;font-size:19px;font-weight:400;margin-bottom:3px}
+.nav button.active{color:#9dbaff}
+.page{display:none}.page.active{display:block}
+.item{padding:12px 0;border-bottom:1px solid #2a3448}
+.item:last-child{border-bottom:0}
+.grade{font-size:18px;font-weight:700;color:#a9c5ff}
+input,textarea{width:100%;background:#111725;color:#f4f6fb;border:1px solid #35415a;border-radius:10px;padding:12px;font:inherit;margin:6px 0 10px}
+textarea{min-height:90px;resize:vertical}
+.action{background:#7198ef;color:#101725;border:0;border-radius:11px;padding:11px 15px;font-weight:700}
+.secondary{background:#29354c;color:#e5ecff}
+label{font-size:12px;color:#aab4c8}
+.note{font-size:12px;color:#9aa7bf;line-height:1.5}
+.empty{padding:20px;text-align:center;color:#9aa7bf}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand">MESH AI · WEB</div>
+  <h1>Мой дневник</h1>
+  <div class="sub">Лёгкая версия для Safari и старых устройств</div>
+</header>
+<main class="wrap">
+  <section id="home" class="page active">
+    <div class="card hero">
+      <div class="pill">ЛИЧНЫЙ КАБИНЕТ</div>
+      <div class="big">Привет!</div>
+      <div class="muted">Это стартовая версия интерфейса. Подключение к настоящему МЭШ добавим отдельно.</div>
+    </div>
+    <div class="statgrid">
+      <div class="stat"><strong id="countGrades">0</strong><span>оценок добавлено</span></div>
+      <div class="stat"><strong id="average">—</strong><span>средний балл</span></div>
+    </div>
+    <h2 class="section-title">Последние оценки</h2>
+    <div class="card" id="recent"><div class="empty">Пока оценок нет. Добавь первую во вкладке «Оценки».</div></div>
+    <div class="card">
+      <div class="row"><strong>Синхронизация МЭШ</strong><span class="pill">Не подключена</span></div>
+      <p class="muted">Сейчас сайт запускается автономно. Он не запрашивает пароль и не притворяется подключённым к школьному дневнику.</p>
+    </div>
+  </section>
+
+  <section id="grades" class="page">
+    <h2 class="section-title">Оценки</h2>
+    <div class="card">
+      <label for="subject">Предмет</label><input id="subject" placeholder="Например, математика">
+      <label for="mark">Оценка (2–5)</label><input id="mark" type="number" min="2" max="5" placeholder="5">
+      <button class="action" onclick="addGrade()">Добавить оценку</button>
+    </div>
+    <div class="card" id="gradeList"><div class="empty">Оценок пока нет.</div></div>
+  </section>
+
+  <section id="schedule" class="page">
+    <h2 class="section-title">Расписание</h2>
+    <div class="card">
+      <strong>Расписание появится здесь</strong>
+      <p class="muted">Пока это пустой раздел. Позже добавим импорт или получение расписания из МЭШ.</p>
+    </div>
+  </section>
+
+  <section id="homework" class="page">
+    <h2 class="section-title">Домашние задания</h2>
+    <div class="card">
+      <strong>Домашка</strong>
+      <p class="muted">Здесь будет список заданий и сроки выполнения. В этой первой версии данные не загружаются из МЭШ.</p>
+    </div>
+  </section>
+
+  <section id="assistant" class="page">
+    <h2 class="section-title">ИИ-помощник</h2>
+    <div class="card">
+      <div class="pill">ДЕМО-РАЗДЕЛ</div>
+      <p><strong>Привет! Я помощник MESH AI.</strong></p>
+      <p class="muted">Пока я показываю только интерфейс. Для настоящих ответов ИИ потребуется подключить отдельный AI-сервис. Не вводи сюда пароль от МЭШ.</p>
+      <textarea id="question" placeholder="Напиши вопрос — пока он останется на этой странице"></textarea>
+      <button class="action secondary" onclick="demoAsk()">Отправить</button>
+      <p id="answer" class="muted"></p>
+    </div>
+  </section>
+
+  <section id="settings" class="page">
+    <h2 class="section-title">Настройки</h2>
+    <div class="card">
+      <strong>О проекте</strong>
+      <p class="muted">MESH AI — экспериментальный веб-интерфейс, оптимизированный для старого Safari. Работает без установки и без внешних библиотек.</p>
+      <button class="action secondary" onclick="exportData()">Скачать резервную копию</button>
+      <p class="note">Оценки сохраняются локально в браузере на этом устройстве. Очистка данных Safari может удалить их.</p>
+    </div>
+  </section>
+</main>
+<nav class="nav">
+  <button class="active" data-page="home" onclick="showPage('home',this)"><b>⌂</b>Главная</button>
+  <button data-page="grades" onclick="showPage('grades',this)"><b>★</b>Оценки</button>
+  <button data-page="schedule" onclick="showPage('schedule',this)"><b>▦</b>Уроки</button>
+  <button data-page="homework" onclick="showPage('homework',this)"><b>✓</b>Домашка</button>
+  <button data-page="assistant" onclick="showPage('assistant',this)"><b>✧</b>ИИ</button>
+  <button data-page="settings" onclick="showPage('settings',this)"><b>⚙</b>Ещё</button>
+</nav>
+<script>
+var grades=[];
+try{grades=JSON.parse(localStorage.getItem('mesh_ai_grades')||'[]');if(!grades||!grades.length)grades=[];}catch(e){grades=[];}
+function save(){try{localStorage.setItem('mesh_ai_grades',JSON.stringify(grades));}catch(e){}}
+function showPage(id,btn){
+ var pages=document.getElementsByClassName('page');
+ for(var i=0;i<pages.length;i++){pages[i].className='page';}
+ document.getElementById(id).className='page active';
+ var buttons=document.querySelectorAll('.nav button');
+ for(var j=0;j<buttons.length;j++){buttons[j].className='';}
+ if(btn)btn.className='active';
+}
+function addGrade(){
+ var s=document.getElementById('subject').value.replace(/^\s+|\s+$/g,'');
+ var m=parseInt(document.getElementById('mark').value,10);
+ if(!s||m<2||m>5||isNaN(m)){alert('Укажи предмет и оценку от 2 до 5.');return;}
+ grades.unshift({subject:s,mark:m,date:new Date().toLocaleDateString('ru-RU')});
+ save();document.getElementById('subject').value='';document.getElementById('mark').value='';
+ render();
+}
+function render(){
+ var list=document.getElementById('gradeList'),recent=document.getElementById('recent'),sum=0,html='';
+ for(var i=0;i<grades.length;i++){
+  sum+=grades[i].mark;
+  html+='<div class="item"><div class="row"><strong>'+escapeHtml(grades[i].subject)+'</strong><span class="grade">'+grades[i].mark+'</span></div><div class="muted">'+grades[i].date+'</div></div>';
+ }
+ list.innerHTML=html||'<div class="empty">Оценок пока нет.</div>';
+ recent.innerHTML=html?html.split('</div>').slice(0,3).join('</div>')+'</div>':'<div class="empty">Пока оценок нет. Добавь первую во вкладке «Оценки».</div>';
+ document.getElementById('countGrades').innerHTML=grades.length;
+ document.getElementById('average').innerHTML=grades.length?(sum/grades.length).toFixed(2):'—';
+}
+function escapeHtml(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function demoAsk(){var q=document.getElementById('question').value;document.getElementById('answer').innerHTML=q?'Демо-режим: ИИ пока не подключён. Твой вопрос не отправлялся на сервер.':'Сначала напиши вопрос.';}
+function exportData(){
+ var data=JSON.stringify(grades,null,2),blob=new Blob([data],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');
+ a.href=url;a.download='mesh-ai-backup.json';document.body.appendChild(a);a.click();document.body.removeChild(a);setTimeout(function(){URL.revokeObjectURL(url);},1000);
+}
+render();
+</script>
+</body>
+</html>
